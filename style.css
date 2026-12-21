@@ -1,7 +1,4 @@
-/* =====================================================
-   1. COLORS (ek jagah likh diye, baar baar use honge)
-   Rang badalna ho to sirf yahan badlo
-   ===================================================== */
+
 :root {
   --bg: #fbe9ec;          /* page ka background */
   --white: #ffffff;       /* cards ka background */
@@ -12,7 +9,7 @@
   --border: #efcfd5;      /* lakeeron ka rang */
 }
 
-/* Agar phone/computer dark mode mein ho to ye rang lagen */
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #2a1a1e;
@@ -25,15 +22,13 @@
   }
 }
 
-/* =====================================================
-   2. BASIC SETTINGS (poore page ke liye)
-   ===================================================== */
+
 * {
   box-sizing: border-box;   /* padding ko width ke andar ginta hai */
 }
 
 html {
-  scroll-behavior: smooth;  /* link dabane par aaram se scroll ho */
+  scroll-behavior: smooth;  
   scroll-padding-top: 70px; /* header ke neeche section ruke */
 }
 
@@ -45,7 +40,7 @@ body {
   line-height: 1.5;
 }
 
-/* Heading ka font */
+
 h1, h2, h3, .logo {
   font-family: "Bagel Fat One", Arial, sans-serif;
   font-weight: normal;
@@ -59,9 +54,7 @@ button, input, textarea {
   color: inherit;
 }
 
-/* =====================================================
-   3. HEADER aur MENU
-   ===================================================== */
+
 header {
   position: sticky;         /* scroll karne par upar chipka rahe */
   top: 0;
@@ -102,11 +95,11 @@ nav a:hover {
   color: var(--main-text);
   font-weight: bold;
   padding: 9px 15px;
-  border-radius: 999px;     /* gol kinare */
+  border-radius: 999px;    
   cursor: pointer;
 }
 
-/* 3 lines wala button, computer par chhupa hota hai */
+
 .burger {
   display: none;
   border: 2px solid var(--border);
@@ -141,9 +134,7 @@ nav a:hover {
   }
 }
 
-/* =====================================================
-   4. SLIDER
-   ===================================================== */
+
 .slider {
   position: relative;
   margin: 18px 5vw;
@@ -210,9 +201,8 @@ nav a:hover {
 #prevButton { left: 10px; }
 #nextButton { right: 10px; }
 
-/* =====================================================
-   5. SECTIONS aur PRODUCTS
-   ===================================================== */
+/* SECTIONS aur PRODUCTS
+   */
 section {
   padding: 34px 5vw;
 }
@@ -259,7 +249,7 @@ section > h2 {
   border-color: var(--text);
 }
 
-/* Cards ki jaali: jitne fit hon utne ek line mein */
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -348,9 +338,7 @@ section > h2 {
   padding: 20px 0;
 }
 
-/* =====================================================
-   6. ABOUT aur CONTACT
-   ===================================================== */
+
 .about-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -426,9 +414,7 @@ footer {
   font-size: 0.85rem;
 }
 
-/* =====================================================
-   7. CART (side wala dabba)
-   ===================================================== */
+
 aside {
   position: fixed;               /* screen par tika rahe */
   top: 0;
@@ -498,9 +484,7 @@ aside h2 {
   padding: 12px 0;
 }
 
-/* =====================================================
-   8. CHHOTA MESSAGE (popup)
-   ===================================================== */
+
 .message-popup {
   position: fixed;
   left: 50%;
