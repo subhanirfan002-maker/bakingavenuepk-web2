@@ -1,8 +1,4 @@
-// =====================================================
-// 1. SHURUAT KI CHEEZEIN
-// =====================================================
 
-// Store ka WhatsApp number (0 hata kar aage 92 lagaya hai)
 var whatsappNumber = "923243276198";
 
 // Saare products ki list. Har product ki apni details hain.
@@ -10,7 +6,7 @@ var whatsappNumber = "923243276198";
 // icon = tasveer, color = card ka rang,
 // description = tafseel, featured = true ho to "Featured" ka nishan lagta hai
 var products = [
-  // Pehle 4 products ki asli tasveer (image) hai, baqi mein emoji icon hai
+ 
   { name: "Silicone Mould Set", category: "Moulds", price: 650, icon: "💗", color: "#f7c1cf", description: "Non-stick silicone moulds for chocolates, jellies and candies in fun shapes.", featured: false, image: "images/mould-set.jpg" },
   { name: "Fondastic Sugar Paste White 1 kg", category: "Decorations", price: 1650, icon: "⚪", color: "#eee9f5", description: "Smooth white sugar paste by Milkya Food for covering cakes and making shapes.", featured: false, image: "images/fondant-white.jpg" },
   { name: "Crave Choco Bliss Compound 2 kg", category: "Chocolates", price: 2900, icon: "🍫", color: "#c9a083", description: "Dark and Milky chocolate compound, 2 kg slab for coating, melting and fillings.", featured: true, image: "images/crave-chocolate.jpg" },
@@ -45,7 +41,7 @@ var products = [
   { name: "Baking Powder 100g", category: "Ingredients", price: 250, icon: "🥄", color: "#f4ead6", description: "Helps cakes and muffins rise.", featured: false },
 ];
 
-// Har product ko ek number (id) do: 0, 1, 2, 3 ...
+
 for (var i = 0; i < products.length; i++) {
   products[i].id = i;
 }
@@ -58,7 +54,7 @@ var selectedCategory = "All";   // abhi kaunsi category chuni hai
 var searchText = "";            // search box mein kya likha hai
 var cart = {};                  // cart: { productId: quantity }, jaise { 0: 2, 5: 1 }
 
-// HTML ke dabbe (elements) pakar kar variables mein rakh lo
+
 var categoryButtons = document.getElementById("categoryButtons");
 var productGrid = document.getElementById("productGrid");
 var searchBox = document.getElementById("searchBox");
@@ -70,16 +66,14 @@ var orderButton = document.getElementById("orderButton");
 var messagePopup = document.getElementById("messagePopup");
 
 
-// =====================================================
-// 2. CHHOTE MADAD GAR FUNCTIONS
-// =====================================================
+
 
 // Number ko "PKR 1,200" jaisa likhta hai
 function formatPrice(number) {
   return "PKR " + number.toLocaleString("en-PK");
 }
 
-// Neeche chhota sa message 2 second ke liye dikhata hai
+
 function showMessage(text) {
   messagePopup.textContent = text;
   messagePopup.classList.add("visible");
@@ -90,9 +84,7 @@ function showMessage(text) {
 }
 
 
-// =====================================================
-// 3. CATEGORY BUTTONS aur PRODUCTS DIKHANA
-// =====================================================
+
 
 // Category ke buttons banata hai
 function showCategoryButtons() {
@@ -113,7 +105,7 @@ function showCategoryButtons() {
   categoryButtons.innerHTML = html;
 }
 
-// Products ke cards banata hai (category aur search ke hisaab se)
+
 function showProducts() {
   var html = "";
   var found = 0;   // kitne products mile
@@ -121,14 +113,14 @@ function showProducts() {
   for (var i = 0; i < products.length; i++) {
     var p = products[i];
 
-    // Check 1: kya category theek hai?
+    
     var categoryOk = (selectedCategory === "All" || p.category === selectedCategory);
 
-    // Check 2: kya search ka lafz naam ya description mein hai?
+   
     var allText = (p.name + " " + p.category + " " + p.description).toLowerCase();
     var searchOk = allText.indexOf(searchText) !== -1;
 
-    // Dono theek hon tabhi card dikhao
+    
     if (categoryOk && searchOk) {
       found = found + 1;
 
@@ -138,7 +130,7 @@ function showProducts() {
         html = html + '<span class="featured-tag">Featured</span>';
       }
 
-      // Agar product ki tasveer (image) hai to wo dikhao, warna emoji icon
+     
       if (p.image) {
         html = html + '<div class="card-picture photo"><img src="' + p.image + '" alt="' + p.name + '"></div>';
       } else {
@@ -155,7 +147,7 @@ function showProducts() {
     }
   }
 
-  // Koi product na mile to ye likha dikhao
+ 
   if (found === 0) {
     html = '<p class="nothing-found">No products found. Try another word or category.</p>';
   }
@@ -164,9 +156,7 @@ function showProducts() {
 }
 
 
-// =====================================================
-// 4. CART KA KAAM
-// =====================================================
+
 
 // Product ko cart mein daalta hai
 function addToCart(productId) {
@@ -174,7 +164,7 @@ function addToCart(productId) {
     // Pehle se cart mein hai: quantity 1 barha do
     cart[productId] = cart[productId] + 1;
   } else {
-    // Pehli baar: quantity 1 rakho
+    
     cart[productId] = 1;
   }
 
@@ -182,7 +172,7 @@ function addToCart(productId) {
   showMessage(products[productId].name + " added");
 }
 
-// Quantity barhata (+1) ya ghatata (-1) hai
+
 function changeQuantity(productId, change) {
   cart[productId] = cart[productId] + change;
 
@@ -194,25 +184,25 @@ function changeQuantity(productId, change) {
   showCart();
 }
 
-// Cart ka dabba dobara banata hai, total nikalta hai aur WhatsApp ka link banata hai
+
 function showCart() {
   var html = "";
-  var total = 0;           // kul qeemat
-  var totalItems = 0;      // kul items
+  var total = 0;          
+  var totalItems = 0;      
   var message = "Assalam o Alaikum, I want to order:\n";
 
-  var ids = Object.keys(cart);   // cart mein jitne products hain unke id
+  var ids = Object.keys(cart);  
 
   for (var i = 0; i < ids.length; i++) {
     var id = ids[i];
     var p = products[id];
     var quantity = cart[id];
-    var lineTotal = p.price * quantity;   // is product ki kul qeemat
+    var lineTotal = p.price * quantity;  
 
     total = total + lineTotal;
     totalItems = totalItems + quantity;
 
-    // WhatsApp message mein ye line jorr do
+    
     message = message + quantity + " x " + p.name + " = " + formatPrice(lineTotal) + "\n";
 
     html = html + '<div class="cart-line">';
@@ -225,7 +215,7 @@ function showCart() {
     html = html + '</div>';
   }
 
-  // Cart khali ho to ye likha dikhao
+  
   if (ids.length === 0) {
     html = '<p class="nothing-found">Your cart is empty. Add some baking products.</p>';
   }
@@ -245,9 +235,7 @@ function showCart() {
 }
 
 
-// =====================================================
-// 5. BUTTONS DABANE PAR KYA HO (events)
-// =====================================================
+
 
 // Category button dabane par
 categoryButtons.onclick = function (event) {
@@ -302,30 +290,28 @@ orderButton.onclick = function (event) {
   }
 };
 
-// Mobile ka menu kholna aur band karna
+
 var menu = document.getElementById("menu");
 
 document.getElementById("burgerButton").onclick = function () {
   menu.classList.toggle("open");
 };
 
-// Menu ke kisi link par dabane par menu band ho jaye
+
 menu.onclick = function () {
   menu.classList.remove("open");
 };
 
 
-// =====================================================
-// 6. SLIDER
-// =====================================================
 
-var slides = document.querySelectorAll(".slide");   // teeno slides
-var currentSlide = 0;                                // abhi kaunsi slide hai
-var slideTimer;                                      // apne aap badalne wala timer
 
-// Ek slide dikhata hai, baqi chhupa deta hai
+var slides = document.querySelectorAll(".slide");  
+var currentSlide = 0;                               
+var slideTimer;                                      
+
+
 function showSlide(number) {
-  // Aakhri se aage jaye to pehli par wapas, pehli se peeche jaye to aakhri par
+ 
   if (number >= slides.length) {
     number = 0;
   }
@@ -344,7 +330,7 @@ function showSlide(number) {
   }
 }
 
-// Har 5 second baad slide apne aap badalti hai
+
 function startAutoSlide() {
   clearInterval(slideTimer);
 
@@ -363,7 +349,7 @@ document.getElementById("nextButton").onclick = function () {
   startAutoSlide();
 };
 
-// Slide ke "See chocolates" jaise button dabane par wo category khul jaye
+// Slide ke  button dabane par wo category khul jaye
 for (var s = 0; s < slides.length; s++) {
   var link = slides[s].querySelector("[data-category]");
 
@@ -377,30 +363,28 @@ for (var s = 0; s < slides.length; s++) {
 }
 
 
-// =====================================================
-// 7. CONTACT FORM CHECK
-// =====================================================
+
 
 document.getElementById("contactForm").onsubmit = function (event) {
-  event.preventDefault();   // page ko dobara load hone se roko
+  event.preventDefault();  
 
   var name = document.getElementById("nameInput").value.trim();
   var email = document.getElementById("emailInput").value.trim();
   var text = document.getElementById("messageInput").value.trim();
 
-  // Email ka sahi shakal wala pattern (kuch@kuch.kuch)
+
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var nameOk = name.length >= 3;
   var emailOk = emailPattern.test(email);
   var textOk = text.length >= 10;
 
-  // Ghalti ho to laal message likho, theek ho to khali chhor do
+ 
   document.getElementById("nameError").textContent = nameOk ? "" : "Enter your name (at least 3 letters).";
   document.getElementById("emailError").textContent = emailOk ? "" : "Enter a valid email address.";
   document.getElementById("messageError").textContent = textOk ? "" : "Message must be at least 10 characters.";
 
-  // Teeno theek hon to form khali karo aur shukriya ka message
+  
   if (nameOk && emailOk && textOk) {
     event.target.reset();
     showMessage("Message sent. Thank you!");
@@ -408,9 +392,7 @@ document.getElementById("contactForm").onsubmit = function (event) {
 };
 
 
-// =====================================================
-// 8. PAGE KHULTE HI YE CHALAO
-// =====================================================
+
 showCategoryButtons();
 showProducts();
 showCart();
