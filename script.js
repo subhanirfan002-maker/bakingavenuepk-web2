@@ -1,10 +1,7 @@
 
 var whatsappNumber = "923243276198";
 
-// Saare products ki list. Har product ki apni details hain.
-// name = naam, category = qism, price = qeemat (PKR),
-// icon = tasveer, color = card ka rang,
-// description = tafseel, featured = true ho to "Featured" ka nishan lagta hai
+
 var products = [
  
   { name: "Silicone Mould Set", category: "Moulds", price: 650, icon: "💗", color: "#f7c1cf", description: "Non-stick silicone moulds for chocolates, jellies and candies in fun shapes.", featured: false, image: "images/mould-set.jpg" },
